@@ -1,5 +1,6 @@
 package com.example.taskmanagement.ui;
 
+import com.example.base.ui.component.MultiDatePicker;
 import com.example.base.ui.component.ViewToolbar;
 import com.example.taskmanagement.Task;
 import com.example.taskmanagement.TaskService;
@@ -34,6 +35,7 @@ class TaskListView extends Main {
     final DatePicker dueDate;
     final Button createBtn;
     final Grid<Task> taskGrid;
+    final MultiDatePicker multiDatePicker;
 
     TaskListView(TaskService taskService) {
         this.taskService = taskService;
@@ -55,6 +57,8 @@ class TaskListView extends Main {
                 .withZone(ZoneId.systemDefault());
         var dateFormatter = DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(getLocale());
 
+        multiDatePicker = new MultiDatePicker();
+
         taskGrid = new Grid<>();
         taskGrid.setItems(query -> taskService.list(toSpringPageRequest(query)).stream());
         taskGrid.addColumn(Task::getDescription).setHeader("Description");
@@ -67,7 +71,7 @@ class TaskListView extends Main {
         addClassNames(LumoUtility.BoxSizing.BORDER, LumoUtility.Display.FLEX, LumoUtility.FlexDirection.COLUMN,
                 LumoUtility.Padding.MEDIUM, LumoUtility.Gap.SMALL);
 
-        add(new ViewToolbar("Task List", ViewToolbar.group(description, dueDate, createBtn)));
+        add(new ViewToolbar("Task List", ViewToolbar.group(description, dueDate, createBtn, multiDatePicker)));
         add(taskGrid);
     }
 
